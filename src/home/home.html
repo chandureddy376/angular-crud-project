@@ -1,0 +1,86 @@
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-5 col-sm-12">
+            <div class="card shadow p-3">
+                <h3 class="text-center mb-3">
+                    {{ editMode ? 'Update User' : 'Add User' }}
+                </h3>
+
+                <form [formGroup]="userForm" (ngSubmit)="submit()">
+
+                    <div class="mb-3">
+                        <input type="text" class="form-control" placeholder="Enter Name" formControlName="name" />
+                        <small class="text-danger"
+                            *ngIf="userForm.get('name')?.touched && userForm.get('name')?.invalid">
+                            Name is required
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="number" class="form-control" placeholder="Enter Number" formControlName="number" maxlength="10"/>
+                        <small class="text-danger"
+                            *ngIf="userForm.get('number')?.touched && userForm.get('number')?.invalid">
+                            Enter valid 10 digit number
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="email" class="form-control" placeholder="Enter Email" formControlName="mail" />
+                        <small class="text-danger"
+                            *ngIf="userForm.get('mail')?.touched && userForm.get('mail')?.invalid">
+                            Valid Email is required
+                        </small>
+                    </div>
+
+                    <button class="btn btn-primary w-100" [disabled]="!userForm.dirty || !userForm.valid">
+                        {{ editMode ? 'Update User' : 'Add User' }}
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-7 col-sm-12 mt-4 mt-md-0">
+            <div class="card shadow p-3">
+                <h3 class="text-center mb-3">User List</h3>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Number</th>
+                                <th>Email</th>
+                                <th width="180">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr *ngFor="let user of userList; let i = index">
+                                <td>{{ i + 1 }}</td>
+                                <td>{{ user.name }}</td>
+                                <td>{{ user.number }}</td>
+                                <td>{{ user.mail }}</td>
+                                <td class="">
+                                    <button class="btn btn-warning btn-sm me-2" (click)="editUser(user, i)">
+                                        Edit
+                                    </button>
+
+                                    <button class="btn btn-danger btn-sm" (click)="deleteUser(i)">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr *ngIf="userList.length == 0">
+                                <td colspan="5">No Data Found</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+.user_form{
+align-items: center;
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+    width: 20rem;
+    background: antiquewhite;
+    padding: 10px 0px;
+}
+
+.submit_btn{
+    background: lightblue;
+    border:0.5px solid blue;
+    color:blue;
+    border-radius: 6px;
+
+}
+
+
+/* home.scss */
+.card {
+  border-radius: 10px;
+}
+
+button {
+  min-width: 70px;
+}
+
+table td,
+table th {
+  vertical-align: middle;
+}
